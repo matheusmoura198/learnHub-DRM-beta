@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="LearnHub DRM: plataforma da turma para organizar e consultar os conteúdos das disciplinas.">
+    <title>LearnHub DRM — Ambiente de estudos</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23000'/%3E%3Cpath d='M10 12h8a6 6 0 0 1 6 6v12a6 6 0 0 0-6-6h-8zm20 0h-2a6 6 0 0 0-6 6v12a6 6 0 0 1 6-6h2z' fill='none' stroke='%2360a5fa' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="LearnHub DRM, página inicial">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M4.5 8h7a5 5 0 0 1 5 5v13a5 5 0 0 0-5-5h-7V8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M27.5 8h-7a5 5 0 0 0-5 5v13a5 5 0 0 1 5-5h7V8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="16" cy="7" r="2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">LearnHub <span>DRM</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a href="#disciplinas">Disciplinas</a>
+          <a href="#funcionalidades">Funcionalidades</a>
+          
+        </nav>
+        <a class="button button-small button-outline" href="index.html">Página inicial</a>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="app-welcome"><div class="container app-welcome-inner"><div><span class="app-eyebrow">AMBIENTE DE ESTUDOS</span><h1>Encontre o que você precisa estudar.</h1><p>Explore disciplinas, pesquise assuntos e consulte o planejamento de cada bimestre.</p></div><a class="button button-primary" href="#disciplinas">Explorar disciplinas →</a></div></section>
+      <section class="section" id="disciplinas">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <h2>Escolha uma disciplina</h2>
+              <p>Veja os assuntos organizados por bimestre.</p>
+            </div>
+            <div class="course-count"><strong id="course-count">0</strong><span>disciplinas</span></div>
+          </div>
+
+          <div class="filters" role="search" aria-label="Buscar disciplinas">
+            <label class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <span class="sr-only">Buscar por disciplina ou assunto</span>
+              <input id="search-input" type="search" placeholder="Buscar disciplina ou assunto" autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <label class="select-wrap">
+              <span class="sr-only">Filtrar por categoria</span>
+              <select id="category-filter">
+                <option value="todas">Todas as categorias</option>
+                <option value="base">Base comum</option>
+                <option value="tecnica">Formação técnica</option>
+              </select>
+            </label>
+            <label class="select-wrap">
+              <span class="sr-only">Filtrar por série</span>
+              <select id="year-filter">
+                <option value="todas">Todas as séries</option>
+                <option value="1">1º ano</option>
+                <option value="2">2º ano</option>
+                <option value="3">3º ano</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="category-pills" aria-label="Filtro rápido por categoria">
+            <button class="filter-pill active" type="button" data-category="todas" aria-pressed="true">Todas</button>
+            <button class="filter-pill" type="button" data-category="base" aria-pressed="false">Base comum</button>
+            <button class="filter-pill" type="button" data-category="tecnica" aria-pressed="false">Formação técnica</button>
+          </div>
+
+          <div id="course-list" class="course-grid" aria-live="polite"></div>
+          <div id="empty-state" class="empty-state" hidden>
+            <span aria-hidden="true">⌕</span>
+            <h3>Nenhuma disciplina encontrada</h3>
+            <p>Tente outro termo ou ajuste os filtros.</p>
+            <button class="button button-outline" id="clear-filters" type="button">Limpar filtros</button>
+          </div>
+          <p class="demo-disclaimer">As disciplinas e os conteúdos abaixo são exemplos. A turma e os professores vão substituí-los pelos conteúdos reais.</p>
+        </div>
+      </section>
+
+      <section id="course-detail" class="course-detail-section" hidden>
+        <div class="container" id="course-detail-content"></div>
+      </section>
+
+      <section class="section" id="funcionalidades">
+        <div class="container">
+          <h2>Feito pela turma, para a turma</h2>
+          <p class="section-intro">
+            O LearnHub DRM reúne os conteúdos estudados ao longo do ano. Os professores organizam
+            os assuntos e os alunos consultam tudo em um único lugar, pelo celular ou pelo computador.
+          </p>
+          <div class="feature-grid">
+            <article class="feature">
+              <h3>Organização das disciplinas</h3>
+              <p>Cada disciplina mostra a formação e a série a que pertence.</p>
+            </article>
+            <article class="feature">
+              <h3>Consulta dos conteúdos</h3>
+              <p>Busque por assunto e filtre por categoria ou série.</p>
+            </article>
+            <article class="feature">
+              <h3>Organização por períodos</h3>
+              <p>Veja os assuntos de cada bimestre e se já foram estudados, estão em andamento ou virão depois.</p>
+            </article>
+            <article class="feature">
+              <h3>Materiais de estudo <span class="soon">Em breve</span></h3>
+              <p>PDFs, apresentações, vídeos e links junto de cada conteúdo.</p>
+            </article>
+            <article class="feature">
+              <h3>Área do professor <span class="soon">Em breve</span></h3>
+              <p>Cadastro, edição e publicação de conteúdos pelos professores.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="acesso">
+        <div class="container">
+          <h2>Por onde começar</h2>
+          <div class="access-grid">
+            <article class="access-card">
+              <h3>Sou aluno</h3>
+              <p>Consulte as disciplinas e os conteúdos publicados. Não precisa de login.</p>
+              <a class="button button-primary" href="#disciplinas">Ver disciplinas</a>
+            </article>
+            <article class="access-card" id="professores">
+              <h3>Sou professor</h3>
+              <p>A área de gerenciamento está em desenvolvimento. Login e permissões de verdade dependem de um servidor, por isso ainda não fazem parte desta versão.</p>
+              <span class="soon">Em desenvolvimento</span>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <marquee class="study-marquee" direction="right" scrollamount="5" aria-label="Tecnologia e estudos">
+        <span class="marquee-item"><svg class="github-symbol" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.77 2.02 3.27 1.43.1-.72.39-1.2.7-1.48-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg> GitHub</span>
+        <span class="marquee-item" aria-hidden="true">⌨️ 💻 &nbsp; Informática</span>
+        <span class="marquee-item" aria-hidden="true">📚 &nbsp; Livro de estudos</span>
+        <span class="marquee-item" aria-hidden="true">💡 &nbsp; Conhecimento em prática</span>
+      </marquee>
+      <div class="container">
+        <div class="footer-main">
+          <a class="brand footer-brand" href="index.html"><span class="brand-name">LearnHub <span>DRM</span></span></a>
+          <p>Projeto desenvolvido coletivamente pela nossa turma, para uso de alunos e professores da escola.</p>
+          <a href="index.html">Página inicial</a>
+        </div>
+        <p class="footer-note">As informações institucionais serão acrescentadas depois de confirmadas.</p>
+      </div>
+    </footer>
+  </body>
+</html>
