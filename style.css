@@ -489,3 +489,9 @@ background-size:360px 280px}
  .universe-heading>p{max-width:29em;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.study-access-button,.universe-card{transition:none}}
+
+
+/* Ajustes solicitados na landing page */
+.landing-page .header-inner>.button{display:none}
+.universe-stars{display:none!important}
+.universe-card>a{display:none!important}
