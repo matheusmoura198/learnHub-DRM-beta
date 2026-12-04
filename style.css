@@ -286,3 +286,119 @@ body{background:radial-gradient(ellipse at 78% 12%,rgb(37 99 235 / 10%),transpar
 @media(max-width:800px){.landing-hero-grid{grid-template-columns:1fr;gap:38px;padding-block:65px}.landing-preview{max-width:560px;width:100%;margin:auto}.preview-window{transform:none}.landing-about{grid-template-columns:1fr;gap:20px}.landing-steps{grid-template-columns:1fr}.landing-step{min-height:0}.landing-audiences{grid-template-columns:1fr}}
 @media(max-width:560px){.landing-page .header-inner{flex-wrap:wrap;gap:10px}.landing-page .main-nav{order:3;width:100%;justify-content:center;gap:22px}.landing-page .main-nav a{font-size:12px}.landing-page .header-inner>.button{font-size:11px;padding-inline:10px}.landing-copy h1{font-size:clamp(46px,13vw,65px)}.landing-copy>p{font-size:15px}.landing-trust{flex-direction:column;gap:8px}.landing-preview{padding:10px 4px 20px}.preview-window-content{padding:18px}.preview-topic{font-size:10px}.landing-ribbons{height:165px}.landing-ribbon-track{gap:18px}.landing-section{padding-block:60px}.landing-audience{padding:22px}.landing-cta-inner,.app-welcome-inner{align-items:flex-start;flex-direction:column}.landing-cta-inner>.button{width:100%}.app-welcome{padding-block:40px}}
 @media(prefers-reduced-motion:reduce){.landing-ribbon-track{animation:none}}
+
+
+/* Hero editorial inspirado na referência: folhas sobrepostas e título central */
+.landing-hero-paper{
+  position:relative;
+  isolation:isolate;
+  min-height:570px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border-bottom:1px solid rgb(125 211 252 / 28%);
+  background:
+    radial-gradient(ellipse at 72% 50%,rgb(56 189 248 / 20%),transparent 38%),
+    linear-gradient(118deg,#123b9b 0%,#1747b8 45%,#1764c5 100%);
+}
+.landing-hero-paper::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(105deg,transparent 0 63%,rgb(3 10 28 / 12%) 63% 100%);
+}
+.landing-hero-center{
+  position:relative;
+  z-index:3;
+  width:min(720px,calc(100% - 40px));
+  padding:80px 30px;
+  text-align:center;
+  transform:translateX(7%);
+}
+.landing-hero-center .landing-kicker{
+  display:inline-block;
+  padding:9px 13px;
+  color:#dbeafe;
+  border:1px solid rgb(219 234 254 / 38%);
+  background:rgb(5 18 48 / 18%);
+}
+.landing-hero-center h1{
+  margin:22px 0 8px;
+  color:#fff;
+  font-size:clamp(54px,8vw,100px);
+  line-height:.98;
+  font-weight:900;
+  letter-spacing:-.075em;
+  text-shadow:0 5px 30px rgb(2 12 35 / 16%);
+}
+.landing-hero-center h1 span{color:#bfdbfe}
+.landing-hero-center>p{
+  color:#e0f2fe;
+  font-size:clamp(18px,2.5vw,25px);
+  font-weight:700;
+  letter-spacing:.035em;
+}
+.landing-hero-center .landing-actions{justify-content:center;margin-top:32px}
+.landing-hero-center .button-primary{
+  color:#0b1b3a;
+  background:#fff;
+  box-shadow:0 12px 32px rgb(2 12 35 / 20%);
+}
+.landing-hero-center .button-primary:hover{background:#dbeafe}
+.landing-hero-center .landing-secondary{color:#e0f2fe}
+.paper-stack{
+  position:absolute;
+  z-index:1;
+  inset:0 auto 0 0;
+  width:min(47%,590px);
+  pointer-events:none;
+  filter:drop-shadow(12px 18px 22px rgb(2 12 35 / 12%));
+}
+.paper-sheet{
+  position:absolute;
+  display:block;
+  inset:0;
+  clip-path:polygon(0 0,48% 0,100% 48%,52% 100%,0 100%);
+}
+.paper-sheet-back{
+  background:#bfdbfe;
+  opacity:.82;
+  transform:translate(55px,0) scale(.98);
+  clip-path:polygon(0 0,56% 0,100% 47%,63% 100%,0 100%);
+}
+.paper-sheet-mid{
+  background:#e0e7ff;
+  opacity:.96;
+  clip-path:polygon(0 0,43% 0,94% 49%,53% 100%,0 100%);
+  transform:translate(20px,0);
+}
+.paper-sheet-front{
+  background:linear-gradient(145deg,#fff 0%,#f8fafc 72%,#dbeafe 100%);
+  clip-path:polygon(0 0,34% 0,82% 48%,38% 100%,0 100%);
+}
+.paper-hero-caption{
+  position:absolute;
+  z-index:2;
+  right:28px;
+  bottom:20px;
+  color:rgb(219 234 254 / 66%);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.2em;
+}
+@media(max-width:760px){
+  .landing-hero-paper{min-height:540px}
+  .paper-stack{width:57%;opacity:.42}
+  .landing-hero-center{width:calc(100% - 28px);padding:70px 8px;transform:none}
+  .landing-hero-center h1{font-size:clamp(48px,12vw,76px)}
+  .landing-hero-center .landing-kicker{font-size:9px}
+  .paper-hero-caption{right:14px;bottom:12px;font-size:8px}
+}
+@media(max-width:440px){
+  .landing-hero-paper{min-height:500px}
+  .paper-stack{width:70%;opacity:.3}
+  .landing-hero-center .landing-actions{flex-direction:column;align-items:stretch}
+  .landing-hero-center .landing-actions .button{width:100%}
+  .landing-hero-center .landing-secondary{padding:8px}
+}
